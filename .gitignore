@@ -45,3 +45,4 @@ node_modules/
 
 .env.vercel.production.local
 .vercel
+.venv/
