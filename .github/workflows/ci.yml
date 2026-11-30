@@ -81,11 +81,11 @@ jobs:
       - name: Run migrations
         run: alembic upgrade head
 
-      - name: Run tests
+      - name: Run tests with coverage
         env:
           # API tests use in-memory SQLite; do not bind them to the service Postgres.
           DATABASE_URL: "sqlite+aiosqlite:///:memory:"
-        run: pytest -q --tb=short
+        run: pytest -q --tb=short --cov=app --cov-report=term-missing
 
   docker:
     runs-on: ubuntu-latest
